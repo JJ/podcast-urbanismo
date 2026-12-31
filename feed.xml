@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
+  <channel>
+    <title>Podcast Urbanismo</title>
+    <link>https://drive.google.com/drive/folders/1Fclae2eMeW22OQT0vWDcX0P1NyZeOwAp</link>
+    <description>Podcast con resúmenes generados por IA de urbanismo</description>
+    <language>es</language>
+    <pubDate>Thu, 31 Dec 2026 11:05:38 GMT</pubDate>
+    <lastBuildDate>Thu, 31 Dec 2026 11:05:38 GMT</lastBuildDate>
+    <generator>podcast-urbanismo/update_feed.py</generator>
+    <itunes:author>Podcast Urbanismo</itunes:author>
+    <itunes:summary>Podcast con resúmenes generados por IA de urbanismo</itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <itunes:owner>
+      <itunes:name>Podcast Urbanismo</itunes:name>
+    </itunes:owner>
+    <atom:link href="https://jj.github.io/podcast-urbanismo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>El_mito_del_caos_urbano_medieval</title>
+      <description>El_mito_del_caos_urbano_medieval</description>
+      <pubDate>Thu, 31 Dec 2026 11:04:16 GMT</pubDate>
+      <link>https://drive.google.com/file/d/1N66b225Onpc8JvOixvi-F9r5T75h3QcE/view</link>
+      <guid isPermaLink="false">gdrive:1N66b225Onpc8JvOixvi-F9r5T75h3QcE</guid>
+      <enclosure url="https://drive.usercontent.google.com/download?id=1N66b225Onpc8JvOixvi-F9r5T75h3QcE&amp;export=download" type="audio/mp4" length="12464298" />
+      <itunes:author>Podcast Urbanismo</itunes:author>
+      <itunes:episode>2</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>De_la_piedra_al_cosmos__historia_de_las_ciudades</title>
+      <description>De_la_piedra_al_cosmos__historia_de_las_ciudades</description>
+      <pubDate>Thu, 31 Dec 2026 11:04:08 GMT</pubDate>
+      <link>https://drive.google.com/file/d/1UGi7euVDu5-e_SuD0wipFspfl5FS9-L0/view</link>
+      <guid isPermaLink="false">gdrive:1UGi7euVDu5-e_SuD0wipFspfl5FS9-L0</guid>
+      <enclosure url="https://drive.usercontent.google.com/download?id=1UGi7euVDu5-e_SuD0wipFspfl5FS9-L0&amp;export=download" type="audio/mp4" length="26972831" />
+      <itunes:author>Podcast Urbanismo</itunes:author>
+      <itunes:episode>1</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+  </channel>
+</rss>

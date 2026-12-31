@@ -1,2 +1,33 @@
 # podcast-urbanismo
+
 Podcast con resúmenes generados por IA de urbanismo
+
+## Feed del podcast
+
+El feed se publica mediante GitHub Pages en
+<https://jj.github.io/podcast-urbanismo/feed.xml>. Añade esta URL al cliente de
+podcasts para recibir los nuevos episodios.
+
+`update_feed.py` consulta la carpeta pública de Google Drive
+<https://drive.google.com/drive/folders/1Fclae2eMeW22OQT0vWDcX0P1NyZeOwAp>
+y genera un canal RSS con todos los archivos `.m4a`. El título se obtiene del
+nombre sin extensión, la fecha de publicación de la fecha de creación de Drive y
+el identificador estable, el MIME type y el tamaño del resto de sus metadatos.
+Los episodios se muestran del más reciente al más antiguo y llevan un número
+secuencial para conservar su orden cronológico.
+
+El workflow **Update podcast feed** revisa la carpeta cada hora y confirma
+`feed.xml` únicamente cuando encuentra episodios nuevos o cambios en los
+metadatos. La carpeta debe seguir compartida como «Cualquier persona con el
+enlace puede ver»; no se necesita una API key de Google.
+
+El script se puede ejecutar localmente sin dependencias de terceros:
+
+```console
+python update_feed.py
+```
+
+La carpeta, el título, la descripción, el autor, el idioma y la URL pública del
+feed pueden cambiarse con opciones del script o con las variables
+`DRIVE_FOLDER_ID`, `FEED_TITLE`, `FEED_DESCRIPTION`, `FEED_AUTHOR`,
+`FEED_LANGUAGE` y `FEED_URL`.

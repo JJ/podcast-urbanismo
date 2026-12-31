@@ -1,0 +1,82 @@
+import unittest
+from datetime import datetime, timezone
+from xml.etree import ElementTree as ET
+
+from update_feed import DriveFile, build_feed, parse_shared_folder_html
+
+
+class FeedTests(unittest.TestCase):
+    def test_parse_public_folder_metadata(self) -> None:
+        folder_id = "folder-id"
+        html = (
+            r'["audio-id",["folder-id"],"Un\u0020episodio.m4a","audio\/mp4",'
+            r'0,null,0,0,0,1798715138646,1798715048482,null,null,26972831,'
+        )
+        html = (
+            html.replace("[", r"\x5b").replace("]", r"\x5d").replace('"', r"\x22")
+        )
+
+        files = parse_shared_folder_html(html, folder_id)
+
+        self.assertEqual(1, len(files))
+        self.assertEqual("Un episodio.m4a", files[0].name)
+        self.assertEqual(26972831, files[0].size)
+        self.assertEqual(
+            "2026-12-31T11:04:08.482000+00:00", files[0].created_at.isoformat()
+        )
+
+    def test_build_feed_uses_drive_dates_and_stable_ids(self) -> None:
+        files = [
+            DriveFile(
+                id="newer",
+                name="Episodio 2.m4a",
+                mime_type="audio/mp4",
+                created_at=datetime(2026, 2, 2, 12, tzinfo=timezone.utc),
+                modified_at=datetime(2026, 2, 3, 12, tzinfo=timezone.utc),
+                size=200,
+            ),
+            DriveFile(
+                id="older",
+                name="Episodio 1.M4A",
+                mime_type="audio/x-m4a",
+                created_at=datetime(2026, 2, 1, 12, tzinfo=timezone.utc),
+                modified_at=datetime(2026, 2, 1, 12, tzinfo=timezone.utc),
+                size=100,
+            ),
+        ]
+
+        feed = build_feed(
+            files,
+            title="Prueba",
+            description="Descripción",
+            author="Autor",
+            language="es",
+            feed_url="https://example.test/feed.xml",
+            podcast_url="https://example.test",
+        )
+        root = ET.fromstring(feed)
+        items = root.findall("./channel/item")
+
+        self.assertEqual(["Episodio 2", "Episodio 1"], [item.findtext("title") for item in items])
+        self.assertEqual("gdrive:newer", items[0].findtext("guid"))
+        self.assertEqual("200", items[0].find("enclosure").get("length"))
+        self.assertEqual("2", items[0].find("{http://www.itunes.com/dtds/podcast-1.0.dtd}episode").text)
+        self.assertIn("Mon, 02 Feb 2026 12:00:00 GMT", items[0].findtext("pubDate"))
+
+    def test_empty_folder_produces_valid_feed(self) -> None:
+        feed = build_feed(
+            [],
+            title="Prueba",
+            description="Descripción",
+            author="Autor",
+            language="es",
+            feed_url="https://example.test/feed.xml",
+            podcast_url="https://example.test",
+        )
+
+        root = ET.fromstring(feed)
+        self.assertEqual([], root.findall("./channel/item"))
+
+
+if __name__ == "__main__":
+    unittest.main()
