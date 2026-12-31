@@ -16,7 +16,7 @@ el identificador estable, el MIME type y el tamaño del resto de sus metadatos.
 Los episodios se muestran del más reciente al más antiguo y llevan un número
 secuencial para conservar su orden cronológico.
 
-El workflow **Update podcast feed** revisa la carpeta cada hora y confirma
+El workflow **Update podcast feed** revisa la carpeta a las 14:00 y 21:00 UTC y confirma
 `feed.xml` únicamente cuando encuentra episodios nuevos o cambios en los
 metadatos. La carpeta debe seguir compartida como «Cualquier persona con el
 enlace puede ver»; no se necesita una API key de Google.
