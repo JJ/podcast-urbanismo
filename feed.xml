@@ -5,8 +5,8 @@
     <link>https://drive.google.com/drive/folders/1Fclae2eMeW22OQT0vWDcX0P1NyZeOwAp</link>
     <description>Podcast con resúmenes generados por IA de urbanismo</description>
     <language>es</language>
-    <pubDate>Thu, 31 Dec 2026 11:05:38 GMT</pubDate>
-    <lastBuildDate>Thu, 31 Dec 2026 11:05:38 GMT</lastBuildDate>
+    <pubDate>Thu, 31 Dec 2026 17:59:49 GMT</pubDate>
+    <lastBuildDate>Thu, 31 Dec 2026 17:59:49 GMT</lastBuildDate>
     <generator>podcast-urbanismo/update_feed.py</generator>
     <image>
       <url>https://jj.github.io/podcast-urbanismo/logo.jpg</url>
@@ -22,6 +22,68 @@
       <itunes:name>Podcast Urbanismo</itunes:name>
     </itunes:owner>
     <atom:link href="https://jj.github.io/podcast-urbanismo/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>La_lógica_oculta_de_la_ciudad_islámica</title>
+      <description>Un recorrido por la lógica que dio forma a las ciudades islámicas, desde Damasco
+y Córdoba hasta las nuevas capitales y plazas militares de nueva planta. El
+episodio desmonta el tópico del laberinto caótico para explicar cómo la herencia
+romana fue adaptada a una sociedad que separaba el bullicio comercial de la
+intimidad doméstica. Examina la alcazaba, la mezquita aljama, los zocos, la
+alcaicería, las alhóndigas, los arrabales y los adarves como piezas de un sistema
+celular coordinado por la defensa, el derecho, el agua y la autonomía barrial.
+También recorre las acequias, baños, murallas y espacios de poder para mostrar
+cómo mezquita, mercado y viviendas articulaban una ciudad fragmentada pero
+plenamente funcional.</description>
+      <itunes:summary>Un recorrido por la lógica que dio forma a las ciudades islámicas, desde Damasco
+y Córdoba hasta las nuevas capitales y plazas militares de nueva planta. El
+episodio desmonta el tópico del laberinto caótico para explicar cómo la herencia
+romana fue adaptada a una sociedad que separaba el bullicio comercial de la
+intimidad doméstica. Examina la alcazaba, la mezquita aljama, los zocos, la
+alcaicería, las alhóndigas, los arrabales y los adarves como piezas de un sistema
+celular coordinado por la defensa, el derecho, el agua y la autonomía barrial.
+También recorre las acequias, baños, murallas y espacios de poder para mostrar
+cómo mezquita, mercado y viviendas articulaban una ciudad fragmentada pero
+plenamente funcional.</itunes:summary>
+      <pubDate>Thu, 31 Dec 2026 17:59:13 GMT</pubDate>
+      <link>https://drive.google.com/file/d/1MmLs85Jz58Tpv6rQ1dy3N2oLOUd6MrrK/view</link>
+      <guid isPermaLink="false">gdrive:1MmLs85Jz58Tpv6rQ1dy3N2oLOUd6MrrK</guid>
+      <enclosure url="https://drive.usercontent.google.com/download?id=1MmLs85Jz58Tpv6rQ1dy3N2oLOUd6MrrK&amp;export=download" type="audio/mp4" length="36957828" />
+      <itunes:author>Podcast Urbanismo</itunes:author>
+      <itunes:episode>4</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://jj.github.io/podcast-urbanismo/assets/episodio4.png" />
+    </item>
+    <item>
+      <title>De_la_fortaleza_al_ágora__la_ciudad_griega</title>
+      <description>Un recorrido por el nacimiento de la polis griega, desde los palacios abiertos
+de Creta y las ciudadelas fortificadas de Micenas hasta la ciudad democrática
+clásica. El episodio explica cómo el colapso de la Edad del Bronce, la expansión
+del hierro y la fragmentación del poder abrieron paso a un urbanismo organizado
+alrededor del ágora, las asambleas, los pórticos, los templos y los recorridos
+ceremoniales. Recorre la acrópolis de Atenas, la Vía Panatenaica, los edificios
+cívicos, los teatros y el plan hipodámico para mostrar cómo el espacio compartido
+se convirtió en el centro político, comercial y social de la ciudad. Su legado
+continúa en el foro romano, la plaza mayor y las reclamaciones contemporáneas de
+una ciudad ordenada por la vida colectiva.</description>
+      <itunes:summary>Un recorrido por el nacimiento de la polis griega, desde los palacios abiertos
+de Creta y las ciudadelas fortificadas de Micenas hasta la ciudad democrática
+clásica. El episodio explica cómo el colapso de la Edad del Bronce, la expansión
+del hierro y la fragmentación del poder abrieron paso a un urbanismo organizado
+alrededor del ágora, las asambleas, los pórticos, los templos y los recorridos
+ceremoniales. Recorre la acrópolis de Atenas, la Vía Panatenaica, los edificios
+cívicos, los teatros y el plan hipodámico para mostrar cómo el espacio compartido
+se convirtió en el centro político, comercial y social de la ciudad. Su legado
+continúa en el foro romano, la plaza mayor y las reclamaciones contemporáneas de
+una ciudad ordenada por la vida colectiva.</itunes:summary>
+      <pubDate>Thu, 31 Dec 2026 17:57:48 GMT</pubDate>
+      <link>https://drive.google.com/file/d/1wmuY1T3fgif15J0PusEdQdeWw0QIXWqn/view</link>
+      <guid isPermaLink="false">gdrive:1wmuY1T3fgif15J0PusEdQdeWw0QIXWqn</guid>
+      <enclosure url="https://drive.usercontent.google.com/download?id=1wmuY1T3fgif15J0PusEdQdeWw0QIXWqn&amp;export=download" type="audio/mp4" length="34237693" />
+      <itunes:author>Podcast Urbanismo</itunes:author>
+      <itunes:episode>3</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://jj.github.io/podcast-urbanismo/assets/episodio3.png" />
+    </item>
     <item>
       <title>El_mito_del_caos_urbano_medieval</title>
       <description>El mito del «caos urbano medieval» se contrasta con la planificación, las
