@@ -53,3 +53,15 @@ Cada episodio puede incluir metadatos propios en dos directorios:
 en Drive. Los archivos locales tienen prioridad sobre los metadatos de Drive y
 las variables de imagen. Si no existen, la descripción usa el nombre del audio
 y la imagen usa la configuración global del podcast.
+
+Para preparar la transcripción y el punto de partida visual de un episodio:
+
+```console
+python -m pip install faster-whisper
+python generate_episode.py "audio.m4a" N
+```
+
+La transcripción y el prompt temporal se guardan en
+`.episode-work/episodioN/`, excluido de Git. La skill
+`.github/skills/podcast-episode/SKILL.md` documenta el flujo completo para
+redactar el resumen, generar la portada y validar ambos archivos.

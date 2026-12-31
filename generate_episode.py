@@ -16,7 +16,7 @@ class TranscriptSegment(Protocol):
 
 
 def episode_title(audio_path: Path) -> str:
-    return " ".join(audio_path.stem.split("_")).strip()
+    return " ".join(audio_path.stem.replace("_", " ").split())
 
 
 def transcript_text(segments: Iterable[TranscriptSegment]) -> str:
@@ -34,7 +34,7 @@ def artwork_prompt(title: str) -> str:
         "details, golden-yellow sun and border, and clean flat geometric "
         "editorial illustration. Depict the episode's central urban-history "
         "ideas with architectural layers and a clear sense of circulation. "
-        "Use a balanced square composition with no text, numbers, watermark, "
+        "Use a balanced 1024x1024 composition with no text, numbers, watermark, "
         "people, photorealism, or 3D rendering. Do not copy a known copyrighted "
         "illustration."
     )
