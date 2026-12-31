@@ -47,7 +47,7 @@ económicas, religiosas y sociales.</itunes:summary>
       <itunes:author>Podcast Urbanismo</itunes:author>
       <itunes:episode>2</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
-      <itunes:image href="https://jj.github.io/podcast-urbanismo/logo.jpg" />
+      <itunes:image href="https://jj.github.io/podcast-urbanismo/assets/episodio2.png" />
     </item>
     <item>
       <title>De_la_piedra_al_cosmos__historia_de_las_ciudades</title>
@@ -74,7 +74,7 @@ festival de Año Nuevo babilónico.</itunes:summary>
       <itunes:author>Podcast Urbanismo</itunes:author>
       <itunes:episode>1</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
-      <itunes:image href="https://jj.github.io/podcast-urbanismo/logo.jpg" />
+      <itunes:image href="https://jj.github.io/podcast-urbanismo/assets/episodio1.png" />
     </item>
   </channel>
 </rss>

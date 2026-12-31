@@ -57,6 +57,8 @@ class FeedTests(unittest.TestCase):
             podcast_url="https://example.test",
             artwork_url="https://example.test/podcast.jpg",
             episode_artwork_url="https://example.test/episode.jpg",
+            descriptions_dir=Path("__missing_descriptions__"),
+            assets_dir=Path("__missing_assets__"),
         )
         root = ET.fromstring(feed)
         items = root.findall("./channel/item")
@@ -98,6 +100,8 @@ class FeedTests(unittest.TestCase):
             feed_url="https://example.test/feed.xml",
             podcast_url="https://example.test",
             artwork_url="https://example.test/artwork.jpg",
+            descriptions_dir=Path("__missing_descriptions__"),
+            assets_dir=Path("__missing_assets__"),
         )
 
         root = ET.fromstring(feed)
