@@ -16,11 +16,14 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-python@v7.1.0
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
       - name: Generate RSS feed
+        env:
+          PODCAST_ARTWORK_URL: https://jj.github.io/podcast-urbanismo/logo.jpg
+          EPISODE_ARTWORK_URL: ${{ vars.EPISODE_ARTWORK_URL }}
         run: python update_feed.py
       - name: Publish changed feed
         run: |

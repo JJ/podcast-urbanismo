@@ -123,6 +123,8 @@ def build_feed(
     language: str,
     feed_url: str,
     podcast_url: str,
+    artwork_url: str | None = None,
+    episode_artwork_url: str | None = None,
 ) -> bytes:
     ordered = sorted(files, key=lambda item: (item.created_at, item.id))
     latest = max(
@@ -139,6 +141,14 @@ def build_feed(
     add_text(channel, "pubDate", format_datetime(latest, usegmt=True))
     add_text(channel, "lastBuildDate", format_datetime(latest, usegmt=True))
     add_text(channel, "generator", "podcast-urbanismo/update_feed.py")
+    if artwork_url:
+        image = ET.SubElement(channel, "image")
+        add_text(image, "url", artwork_url)
+        add_text(image, "title", title)
+        add_text(image, "link", podcast_url)
+        ET.SubElement(
+            channel, f"{{{ITUNES_NAMESPACE}}}image", {"href": artwork_url}
+        )
     add_text(channel, f"{{{ITUNES_NAMESPACE}}}author", author)
     add_text(channel, f"{{{ITUNES_NAMESPACE}}}summary", description)
     add_text(channel, f"{{{ITUNES_NAMESPACE}}}explicit", "false")
@@ -170,6 +180,13 @@ def build_feed(
         add_text(episode, f"{{{ITUNES_NAMESPACE}}}author", author)
         add_text(episode, f"{{{ITUNES_NAMESPACE}}}episode", str(episode_number))
         add_text(episode, f"{{{ITUNES_NAMESPACE}}}episodeType", "full")
+        item_artwork_url = episode_artwork_url or artwork_url
+        if item_artwork_url:
+            ET.SubElement(
+                episode,
+                f"{{{ITUNES_NAMESPACE}}}image",
+                {"href": item_artwork_url},
+            )
 
     ET.indent(rss, space="  ")
     return ET.tostring(rss, encoding="utf-8", xml_declaration=True) + b"\n"
@@ -208,6 +225,16 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--author", default=os.environ.get("FEED_AUTHOR", "Podcast Urbanismo"))
     parser.add_argument("--language", default=os.environ.get("FEED_LANGUAGE", "es"))
+    parser.add_argument(
+        "--artwork-url",
+        default=os.environ.get("PODCAST_ARTWORK_URL"),
+        help="Public HTTPS URL for podcast artwork",
+    )
+    parser.add_argument(
+        "--episode-artwork-url",
+        default=os.environ.get("EPISODE_ARTWORK_URL"),
+        help="Public HTTPS URL for every episode; defaults to --artwork-url",
+    )
     return parser.parse_args()
 
 
@@ -224,6 +251,8 @@ def main() -> int:
             language=args.language,
             feed_url=args.feed_url,
             podcast_url=args.podcast_url,
+            artwork_url=args.artwork_url,
+            episode_artwork_url=args.episode_artwork_url,
         )
     except (RuntimeError, KeyError, TypeError, ValueError) as error:
         print(f"Could not update podcast feed: {error}", file=sys.stderr)

@@ -8,6 +8,12 @@
     <pubDate>Thu, 31 Dec 2026 11:05:38 GMT</pubDate>
     <lastBuildDate>Thu, 31 Dec 2026 11:05:38 GMT</lastBuildDate>
     <generator>podcast-urbanismo/update_feed.py</generator>
+    <image>
+      <url>https://jj.github.io/podcast-urbanismo/logo.jpg</url>
+      <title>Podcast Urbanismo</title>
+      <link>https://drive.google.com/drive/folders/1Fclae2eMeW22OQT0vWDcX0P1NyZeOwAp</link>
+    </image>
+    <itunes:image href="https://jj.github.io/podcast-urbanismo/logo.jpg" />
     <itunes:author>Podcast Urbanismo</itunes:author>
     <itunes:summary>Podcast con resúmenes generados por IA de urbanismo</itunes:summary>
     <itunes:explicit>false</itunes:explicit>
@@ -26,6 +32,7 @@
       <itunes:author>Podcast Urbanismo</itunes:author>
       <itunes:episode>2</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://jj.github.io/podcast-urbanismo/logo.jpg" />
     </item>
     <item>
       <title>De_la_piedra_al_cosmos__historia_de_las_ciudades</title>
@@ -37,6 +44,7 @@
       <itunes:author>Podcast Urbanismo</itunes:author>
       <itunes:episode>1</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://jj.github.io/podcast-urbanismo/logo.jpg" />
     </item>
   </channel>
 </rss>

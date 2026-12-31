@@ -31,3 +31,11 @@ La carpeta, el título, la descripción, el autor, el idioma y la URL pública d
 feed pueden cambiarse con opciones del script o con las variables
 `DRIVE_FOLDER_ID`, `FEED_TITLE`, `FEED_DESCRIPTION`, `FEED_AUTHOR`,
 `FEED_LANGUAGE` y `FEED_URL`.
+
+Para cambiar el logo que muestran los clientes, crea las variables de
+repositorio `PODCAST_ARTWORK_URL` y, opcionalmente, `EPISODE_ARTWORK_URL` con
+URLs HTTPS públicas. La primera define la imagen del podcast; la segunda
+define la imagen mostrada para todos los episodios. Si no se define
+`EPISODE_ARTWORK_URL`, los episodios usan la imagen del podcast. También se
+pueden pasar con `--artwork-url` y `--episode-artwork-url`. La imagen
+recomendada es JPG o PNG cuadrada, de al menos 1400 × 1400 píxeles.

@@ -53,6 +53,8 @@ class FeedTests(unittest.TestCase):
             language="es",
             feed_url="https://example.test/feed.xml",
             podcast_url="https://example.test",
+            artwork_url="https://example.test/podcast.jpg",
+            episode_artwork_url="https://example.test/episode.jpg",
         )
         root = ET.fromstring(feed)
         items = root.findall("./channel/item")
@@ -62,6 +64,45 @@ class FeedTests(unittest.TestCase):
         self.assertEqual("200", items[0].find("enclosure").get("length"))
         self.assertEqual("2", items[0].find("{http://www.itunes.com/dtds/podcast-1.0.dtd}episode").text)
         self.assertIn("Mon, 02 Feb 2026 12:00:00 GMT", items[0].findtext("pubDate"))
+        self.assertEqual(
+            "https://example.test/podcast.jpg",
+            root.findtext("./channel/image/url"),
+        )
+        self.assertEqual(
+            "https://example.test/podcast.jpg",
+            root.find("./channel/{http://www.itunes.com/dtds/podcast-1.0.dtd}image").get("href"),
+        )
+        self.assertEqual(
+            "https://example.test/episode.jpg",
+            items[0].find("{http://www.itunes.com/dtds/podcast-1.0.dtd}image").get("href"),
+        )
+
+    def test_episode_artwork_defaults_to_podcast_artwork(self) -> None:
+        feed = build_feed(
+            [
+                DriveFile(
+                    id="episode",
+                    name="Episodio.m4a",
+                    mime_type="audio/mp4",
+                    created_at=datetime(2026, 2, 1, tzinfo=timezone.utc),
+                    modified_at=datetime(2026, 2, 1, tzinfo=timezone.utc),
+                    size=100,
+                )
+            ],
+            title="Prueba",
+            description="Descripción",
+            author="Autor",
+            language="es",
+            feed_url="https://example.test/feed.xml",
+            podcast_url="https://example.test",
+            artwork_url="https://example.test/artwork.jpg",
+        )
+
+        root = ET.fromstring(feed)
+        image = root.find(
+            "./channel/item/{http://www.itunes.com/dtds/podcast-1.0.dtd}image"
+        )
+        self.assertEqual("https://example.test/artwork.jpg", image.get("href"))
 
     def test_empty_folder_produces_valid_feed(self) -> None:
         feed = build_feed(
