@@ -32,6 +32,10 @@ feed pueden cambiarse con opciones del script o con las variables
 `DRIVE_FOLDER_ID`, `FEED_TITLE`, `FEED_DESCRIPTION`, `FEED_AUTHOR`,
 `FEED_LANGUAGE` y `FEED_URL`.
 
+`index.html` es la portada pública del podcast y se genera junto con el feed.
+Incluye todos los episodios, reproductores de audio, enlaces de descarga y las
+instrucciones de suscripción mediante RSS.
+
 Para cambiar el logo que muestran los clientes, crea las variables de
 repositorio `PODCAST_ARTWORK_URL` y, opcionalmente, `EPISODE_ARTWORK_URL` con
 URLs HTTPS públicas. La primera define la imagen del podcast; la segunda

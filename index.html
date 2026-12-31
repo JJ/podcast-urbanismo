@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Podcast con resúmenes generados por IA de urbanismo">
+  <meta name="theme-color" content="#153f4a">
+  <title>Podcast Urbanismo</title>
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="alternate" type="application/rss+xml" title="Podcast Urbanismo" href="https://jj.github.io/podcast-urbanismo/feed.xml">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #102f36;
+      --slate: #233c55;
+      --teal: #2e7071;
+      --sky: #64898b;
+      --sand: #edc777;
+      --terracotta: #b76a43;
+      --burgundy: #6c3e37;
+      --paper: #fff5dc;
+      --muted: #d4d8cf;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 15% 8%, rgba(237, 199, 119, .18), transparent 27rem),
+        linear-gradient(145deg, var(--ink), var(--slate) 62%, var(--burgundy));
+      color: var(--paper);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--sand); }
+    a:hover { color: #fff0b7; }
+    .wrap { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
+    header { padding: clamp(3rem, 9vw, 6.5rem) 0 3rem; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(180px, 320px) 1fr;
+      gap: clamp(2rem, 6vw, 5rem);
+      align-items: center;
+    }
+    .podcast-art {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border: 5px solid var(--sand);
+      border-radius: 24%;
+      box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, .35);
+    }
+    h1, h2 { line-height: 1.08; margin: 0; }
+    h1 { font-size: clamp(2.6rem, 8vw, 6rem); letter-spacing: -.05em; }
+    h2 { font-size: clamp(1.5rem, 4vw, 2.25rem); }
+    .lead { max-width: 48rem; font-size: clamp(1.05rem, 2vw, 1.35rem); color: var(--muted); }
+    .actions, .episode-links { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }
+    .button {
+      display: inline-block;
+      padding: .75rem 1.1rem;
+      border: 2px solid var(--sand);
+      border-radius: 999px;
+      background: var(--sand);
+      color: var(--ink);
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .button.secondary { background: transparent; color: var(--sand); }
+    main { padding-bottom: 5rem; }
+    .subscribe {
+      margin: 2rem 0 4rem;
+      padding: clamp(1.5rem, 5vw, 3rem);
+      border: 1px solid rgba(237, 199, 119, .45);
+      border-radius: 1.5rem;
+      background: rgba(16, 47, 54, .68);
+      box-shadow: 0 1rem 3rem rgba(0, 0, 0, .18);
+    }
+    .subscribe-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2rem; }
+    .feed-url { display: block; width: 100%; margin: .5rem 0 1rem; padding: .8rem; background: #fff5dc; color: #233c55; border-radius: .6rem; overflow-wrap: anywhere; }
+    ol { padding-left: 1.25rem; }
+    .episodes-title { margin-bottom: 1.5rem; }
+    .episodes { display: grid; gap: 1.5rem; }
+    .episode {
+      display: grid;
+      grid-template-columns: 256px 1fr;
+      overflow: hidden;
+      border: 1px solid rgba(237, 199, 119, .3);
+      border-radius: 1.25rem;
+      background: rgba(255, 245, 220, .98);
+      color: #233c55;
+      box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, .2);
+    }
+    .episode-art { width: 100%; height: 100%; object-fit: cover; }
+    .episode-copy { padding: clamp(1.25rem, 4vw, 2.5rem); align-self: center; }
+    .eyebrow { color: #985338; font-weight: 750; text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; }
+    .episode p { white-space: pre-line; }
+    .episode a { color: #18565b; font-weight: 700; }
+    audio { display: block; width: 100%; margin-top: 1.2rem; accent-color: var(--terracotta); }
+    footer { padding: 2rem 0 4rem; text-align: center; color: var(--muted); }
+    @media (max-width: 760px) {
+      .hero, .subscribe-grid, .episode { grid-template-columns: 1fr; }
+      .podcast-art { width: min(100%, 320px); justify-self: center; }
+      .hero { text-align: center; }
+      .actions { justify-content: center; }
+      .episode-art { width: 100%; height: auto; aspect-ratio: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="hero">
+      <img class="podcast-art" src="https://jj.github.io/podcast-urbanismo/logo.jpg" alt="Logo de Podcast Urbanismo" width="256" height="256">
+      <div>
+        <p class="eyebrow">Podcast · Historia · Ciudad</p>
+        <h1>Podcast Urbanismo</h1>
+        <p class="lead">Podcast con resúmenes generados por IA de urbanismo</p>
+        <div class="actions">
+          <a class="button" href="#episodios">Escuchar episodios</a>
+          <a class="button secondary" href="https://jj.github.io/podcast-urbanismo/feed.xml">Abrir feed RSS</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="subscribe" aria-labelledby="suscripcion">
+      <div class="subscribe-grid">
+        <div>
+          <p class="eyebrow">Recibe cada estreno</p>
+          <h2 id="suscripcion">Suscríbete al podcast</h2>
+          <p>Copia esta dirección y añádela como podcast privado o mediante URL en tu aplicación favorita:</p>
+          <code class="feed-url">https://jj.github.io/podcast-urbanismo/feed.xml</code>
+          <a href="https://jj.github.io/podcast-urbanismo/feed.xml">Enlace directo al feed</a>
+        </div>
+        <ol>
+          <li>Abre la opción «Añadir por URL», «Añadir feed» o «Buscar podcast» de tu reproductor.</li>
+          <li>Pega la dirección anterior. También puedes pulsar el enlace del feed y elegir tu aplicación.</li>
+          <li>Confirma la suscripción para recibir los nuevos episodios automáticamente.</li>
+        </ol>
+      </div>
+    </section>
+    <section id="episodios" aria-labelledby="titulo-episodios">
+      <p class="eyebrow">Archivo sonoro</p>
+      <h2 class="episodes-title" id="titulo-episodios">Todos los episodios</h2>
+      <div class="episodes">
+        <article class="episode" id="episodio-2">
+          <img class="episode-art" src="https://jj.github.io/podcast-urbanismo/assets/episodio2.png" alt="Portada de El mito del caos urbano medieval" width="256" height="256">
+          <div class="episode-copy">
+            <p class="eyebrow">Episodio 2 · 31 de diciembre de 2026</p>
+            <h2>El mito del caos urbano medieval</h2>
+            <p>El mito del «caos urbano medieval» se contrasta con la planificación, las
+tecnologías y los sistemas jurídicos que dieron forma a las ciudades de la
+Edad Media. El episodio recorre la contracción de las antiguas ciudades romanas,
+el papel reactivador de monasterios y catedrales, la expansión comercial,
+las repúblicas italianas y la Liga Hanseática. Analiza murallas, burgos,
+bastidas, cartas pueblas, gremios, mercados y plazas para explicar cómo los
+trazados orgánicos, planificados e híbridos respondían a necesidades defensivas,
+económicas, religiosas y sociales.</p>
+            <audio controls preload="none" src="https://drive.usercontent.google.com/download?id=1N66b225Onpc8JvOixvi-F9r5T75h3QcE&amp;export=download">Tu navegador no admite reproducción de audio.</audio>
+            <div class="episode-links">
+              <a href="https://drive.usercontent.google.com/download?id=1N66b225Onpc8JvOixvi-F9r5T75h3QcE&amp;export=download" download>Descargar episodio</a>
+              <a href="https://drive.google.com/file/d/1N66b225Onpc8JvOixvi-F9r5T75h3QcE/view">Abrir en Google Drive</a>
+            </div>
+          </div>
+        </article>
+        <article class="episode" id="episodio-1">
+          <img class="episode-art" src="https://jj.github.io/podcast-urbanismo/assets/episodio1.png" alt="Portada de De la piedra al cosmos historia de las ciudades" width="256" height="256">
+          <div class="episode-copy">
+            <p class="eyebrow">Episodio 1 · 31 de diciembre de 2026</p>
+            <h2>De la piedra al cosmos historia de las ciudades</h2>
+            <p>Un recorrido por más de diez mil años de historia urbana, desde los
+santuarios monumentales de Göbekli Tepe y las primeras aldeas sedentarias hasta
+las ciudades-estado de Mesopotamia. El episodio explora murallas, agricultura,
+excedentes, metalurgia, escritura, planificación ortogonal, alcantarillado y
+organización política en lugares como Jericó, Çatalhöyük, Uruk, Ur, Mohenjo-Daro
+y Babilonia. También muestra cómo lo técnico y lo sagrado convergieron en la
+ciudad antigua, culminando en la Puerta de Istar, la Vía Procesional y el
+festival de Año Nuevo babilónico.</p>
+            <audio controls preload="none" src="https://drive.usercontent.google.com/download?id=1UGi7euVDu5-e_SuD0wipFspfl5FS9-L0&amp;export=download">Tu navegador no admite reproducción de audio.</audio>
+            <div class="episode-links">
+              <a href="https://drive.usercontent.google.com/download?id=1UGi7euVDu5-e_SuD0wipFspfl5FS9-L0&amp;export=download" download>Descargar episodio</a>
+              <a href="https://drive.google.com/file/d/1UGi7euVDu5-e_SuD0wipFspfl5FS9-L0/view">Abrir en Google Drive</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>Podcast Urbanismo · Escucha los episodios en orden cronológico o suscríbete mediante RSS.</p>
+  </footer>
+</body>
+</html>

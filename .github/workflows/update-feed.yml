@@ -27,12 +27,12 @@ jobs:
         run: python update_feed.py
       - name: Publish changed feed
         run: |
-          if git diff --quiet -- feed.xml; then
+          if git diff --quiet -- feed.xml index.html; then
             echo "No new episodes or metadata changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add feed.xml
+          git add feed.xml index.html
           git commit -m "Update podcast feed"
           git push

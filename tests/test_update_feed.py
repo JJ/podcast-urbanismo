@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 from datetime import datetime, timezone
 from xml.etree import ElementTree as ET
 
-from update_feed import DriveFile, build_feed, parse_shared_folder_html
+from update_feed import DriveFile, build_feed, build_index, parse_shared_folder_html
 
 
 class FeedTests(unittest.TestCase):
@@ -168,6 +168,38 @@ class FeedTests(unittest.TestCase):
 
         root = ET.fromstring(feed)
         self.assertEqual([], root.findall("./channel/item"))
+
+    def test_index_links_every_episode_and_feed(self) -> None:
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            descriptions = root / "descriptions"
+            assets = root / "assets"
+            descriptions.mkdir()
+            assets.mkdir()
+
+            page = build_index(
+                [
+                    DriveFile(
+                        id="episode",
+                        name="Historia_de_la_ciudad.m4a",
+                        mime_type="audio/mp4",
+                        created_at=datetime(2026, 2, 1, tzinfo=timezone.utc),
+                        modified_at=datetime(2026, 2, 1, tzinfo=timezone.utc),
+                        size=100,
+                    )
+                ],
+                title="Podcast Urbanismo",
+                description="Historia urbana",
+                feed_url="https://example.test/feed.xml",
+                artwork_url="https://example.test/logo.jpg",
+                descriptions_dir=descriptions,
+                assets_dir=assets,
+            )
+
+            self.assertIn('<html lang="es">', page)
+            self.assertIn("Historia de la ciudad", page)
+            self.assertIn("https://example.test/feed.xml", page)
+            self.assertIn("download?id=episode", page)
 
 
 if __name__ == "__main__":
