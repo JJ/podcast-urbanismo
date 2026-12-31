@@ -39,3 +39,13 @@ define la imagen mostrada para todos los episodios. Si no se define
 `EPISODE_ARTWORK_URL`, los episodios usan la imagen del podcast. También se
 pueden pasar con `--artwork-url` y `--episode-artwork-url`. La imagen
 recomendada es JPG o PNG cuadrada, de al menos 1400 × 1400 píxeles.
+
+Cada episodio puede incluir metadatos propios en dos directorios:
+
+- `descriptions/episodioN.txt`: descripción textual del episodio N.
+- `assets/episodioN.png`: logo del episodio N, publicado por GitHub Pages.
+
+`N` corresponde al orden cronológico estable derivado de la fecha de creación
+en Drive. Los archivos locales tienen prioridad sobre los metadatos de Drive y
+las variables de imagen. Si no existen, la descripción usa el nombre del audio
+y la imagen usa la configuración global del podcast.

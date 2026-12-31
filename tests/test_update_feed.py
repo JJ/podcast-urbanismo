@@ -1,4 +1,6 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from datetime import datetime, timezone
 from xml.etree import ElementTree as ET
 
@@ -103,6 +105,51 @@ class FeedTests(unittest.TestCase):
             "./channel/item/{http://www.itunes.com/dtds/podcast-1.0.dtd}image"
         )
         self.assertEqual("https://example.test/artwork.jpg", image.get("href"))
+
+    def test_episode_metadata_files_are_used_by_episode_number(self) -> None:
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            descriptions = root / "descriptions"
+            assets = root / "assets"
+            descriptions.mkdir()
+            assets.mkdir()
+            (descriptions / "episodio1.txt").write_text(
+                "Descripción personalizada",
+                encoding="utf-8",
+            )
+            (assets / "episodio1.png").write_bytes(b"png")
+
+            feed = build_feed(
+                [
+                    DriveFile(
+                        id="episode",
+                        name="Episodio.m4a",
+                        mime_type="audio/mp4",
+                        created_at=datetime(2026, 2, 1, tzinfo=timezone.utc),
+                        modified_at=datetime(2026, 2, 1, tzinfo=timezone.utc),
+                        size=100,
+                    )
+                ],
+                title="Prueba",
+                description="Descripción",
+                author="Autor",
+                language="es",
+                feed_url="https://example.test/show/feed.xml",
+                podcast_url="https://example.test",
+                descriptions_dir=descriptions,
+                assets_dir=assets,
+                episode_artwork_url="https://example.test/fallback.jpg",
+            )
+
+            rss = ET.fromstring(feed)
+            item = rss.find("./channel/item")
+            self.assertEqual("Descripción personalizada", item.findtext("description"))
+            self.assertEqual(
+                "https://example.test/show/assets/episodio1.png",
+                item.find(
+                    "{http://www.itunes.com/dtds/podcast-1.0.dtd}image"
+                ).get("href"),
+            )
 
     def test_empty_folder_produces_valid_feed(self) -> None:
         feed = build_feed(

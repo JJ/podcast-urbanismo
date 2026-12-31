@@ -13,13 +13,14 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote
+from urllib.parse import quote, urljoin
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
 
 DEFAULT_FOLDER_ID = "1Fclae2eMeW22OQT0vWDcX0P1NyZeOwAp"
 DEFAULT_FEED_URL = "https://jj.github.io/podcast-urbanismo/feed.xml"
+DEFAULT_ARTWORK_URL = "https://jj.github.io/podcast-urbanismo/logo.jpg"
 DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/{folder_id}?usp=sharing"
 ITUNES_NAMESPACE = "http://www.itunes.com/dtds/podcast-1.0.dtd"
 ATOM_NAMESPACE = "http://www.w3.org/2005/Atom"
@@ -114,6 +115,32 @@ def add_text(parent: ET.Element, tag: str, text: str) -> ET.Element:
     return element
 
 
+def episode_metadata(
+    episode_number: int,
+    *,
+    fallback_description: str,
+    fallback_artwork_url: str | None,
+    feed_url: str,
+    descriptions_dir: Path,
+    assets_dir: Path,
+) -> tuple[str, str | None]:
+    description_path = descriptions_dir / f"episodio{episode_number}.txt"
+    if description_path.is_file():
+        description = description_path.read_text(encoding="utf-8").strip()
+        if not description:
+            raise ValueError(f"{description_path} is empty")
+    else:
+        description = fallback_description
+
+    artwork_path = assets_dir / f"episodio{episode_number}.png"
+    artwork_url = (
+        urljoin(feed_url, f"assets/episodio{episode_number}.png")
+        if artwork_path.is_file()
+        else fallback_artwork_url
+    )
+    return description, artwork_url
+
+
 def build_feed(
     files: list[DriveFile],
     *,
@@ -125,6 +152,8 @@ def build_feed(
     podcast_url: str,
     artwork_url: str | None = None,
     episode_artwork_url: str | None = None,
+    descriptions_dir: Path = Path("descriptions"),
+    assets_dir: Path = Path("assets"),
 ) -> bytes:
     ordered = sorted(files, key=lambda item: (item.created_at, item.id))
     latest = max(
@@ -164,8 +193,21 @@ def build_feed(
     for episode_number, item in reversed(list(enumerate(ordered, start=1))):
         episode = ET.SubElement(channel, "item")
         episode_title = item.name[:-4]
+        episode_description, item_artwork_url = episode_metadata(
+            episode_number,
+            fallback_description=item.description or episode_title,
+            fallback_artwork_url=episode_artwork_url or artwork_url,
+            feed_url=feed_url,
+            descriptions_dir=descriptions_dir,
+            assets_dir=assets_dir,
+        )
         add_text(episode, "title", episode_title)
-        add_text(episode, "description", item.description or episode_title)
+        add_text(episode, "description", episode_description)
+        add_text(
+            episode,
+            f"{{{ITUNES_NAMESPACE}}}summary",
+            episode_description,
+        )
         add_text(episode, "pubDate", format_datetime(item.created_at, usegmt=True))
         add_text(episode, "link", f"https://drive.google.com/file/d/{quote(item.id, safe='')}/view")
 
@@ -180,7 +222,6 @@ def build_feed(
         add_text(episode, f"{{{ITUNES_NAMESPACE}}}author", author)
         add_text(episode, f"{{{ITUNES_NAMESPACE}}}episode", str(episode_number))
         add_text(episode, f"{{{ITUNES_NAMESPACE}}}episodeType", "full")
-        item_artwork_url = episode_artwork_url or artwork_url
         if item_artwork_url:
             ET.SubElement(
                 episode,
@@ -227,7 +268,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--language", default=os.environ.get("FEED_LANGUAGE", "es"))
     parser.add_argument(
         "--artwork-url",
-        default=os.environ.get("PODCAST_ARTWORK_URL"),
+        default=os.environ.get("PODCAST_ARTWORK_URL", DEFAULT_ARTWORK_URL),
         help="Public HTTPS URL for podcast artwork",
     )
     parser.add_argument(
@@ -254,7 +295,7 @@ def main() -> int:
             artwork_url=args.artwork_url,
             episode_artwork_url=args.episode_artwork_url,
         )
-    except (RuntimeError, KeyError, TypeError, ValueError) as error:
+    except (OSError, RuntimeError, KeyError, TypeError, ValueError) as error:
         print(f"Could not update podcast feed: {error}", file=sys.stderr)
         return 1
 
