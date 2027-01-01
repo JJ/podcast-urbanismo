@@ -1,6 +1,7 @@
-# podcast-urbanismo
+# Podcast de Urbanismo
 
-Podcast con resúmenes generados por IA de urbanismo
+Podcast con resúmenes generados por IA de la asignatura de Urbanismo de 3º del
+grado de Historia del Arte en la UGR.
 
 ## Feed del podcast
 
